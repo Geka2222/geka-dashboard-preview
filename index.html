@@ -360,6 +360,8 @@ footer{color:var(--muted);font-size:11.5px;padding:22px 22px 30px;letter-spacing
   .card{box-shadow:none!important;border:1px solid #ddd!important;background:#fff!important;backdrop-filter:none!important}
   nav.tabs,header .tb,#dropzone{display:none!important}
 }
+#themeBtn,[data-theme=dark] #themeBtn{background:var(--glass);border:1px solid var(--glass-brd);box-shadow:var(--sh2);color:var(--text);border-radius:13px}
+#themeBtn:hover{color:var(--brand2);border-color:color-mix(in srgb,var(--brand2) 55%,var(--glass-brd))}
 
 </style><script>(function(){try{var h=location.hash;if(/light/.test(h))localStorage.setItem("geka-theme","light");else if(/dark/.test(h))localStorage.setItem("geka-theme","dark");var t=localStorage.getItem("geka-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})()</script>
 <script>/**
@@ -398,13 +400,6 @@ footer{color:var(--muted);font-size:11.5px;padding:22px 22px 30px;letter-spacing
  <button data-v="qual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 11.5 2.2 2.2L15.5 9"/></svg><span data-i="tQual"></span></button>
 </nav>
 <div class="wrap" id="main">
- <div id="dropzone">
-  <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg>
-  <h2 data-i="drop"></h2><p data-i="dropsub"></p>
-  <div class="demos"><button class="btn pri" data-demo="sales" data-i="d1"></button><button class="btn" data-demo="hr" data-i="d2"></button><button class="btn" data-demo="inv" data-i="d3"></button></div>
-  <input type="file" id="fileInput" accept=".xlsx,.xls,.csv" hidden>
-  <div class="feat"><div><b data-i="f1"></b><span data-i="f1d"></span></div><div><b data-i="f2"></b><span data-i="f2d"></span></div><div><b data-i="f3"></b><span data-i="f3d"></span></div><div><b data-i="f4"></b><span data-i="f4d"></span></div></div>
- </div>
  <div id="dropzone">
   <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg>
   <h2 data-i="drop"></h2><p data-i="dropsub"></p>
