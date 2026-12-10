@@ -208,7 +208,7 @@ nav.tabs button.on{
   box-shadow:0 14px 26px -16px var(--brand2),inset 0 1px 0 rgba(255,255,255,.22);
 }
 [data-theme=dark] nav.tabs button.on{color:#04140F}
-.wrap{max-width:none;padding:0;min-width:0}
+.wrap{max-width:none;padding:0;min-width:0;margin:0}
 
 /* ---- cards ---- */
 .card{
@@ -543,7 +543,7 @@ function drawCharts(ser,g){const m1=cfg.m1,m2=cfg.m2,c1=cfg.c1,c2=cfg.c2,tc=css(
  if($("#chWd")){const d=col(cfg.date).vals,m=col(m1).vals,s=new Array(7).fill(0);for(const i of S.idx){const v=m[i];if(!isNaN(v)&&!isNaN(d[i]))s[new Date(d[i]).getUTCDay()]+=v}mk("chWd",{type:"bar",data:{labels:AR()?["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"]:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],datasets:[{label:m1,data:s,backgroundColor:PAL[1],borderRadius:6}]},options:{plugins:{legend:{display:false}}}})}
  if($("#chPar")){const all=groupBy(c1,m1,"sum").sort((a,b)=>b[1]-a[1]),gb=all.slice(0,15),tot=all.reduce((p,c)=>p+c[1],0)||1;let acc=0;const cum=gb.map(x=>(acc+=x[1])/tot*100);mk("chPar",{type:"bar",data:{labels:gb.map(x=>x[0]),datasets:[{label:m1,data:gb.map(x=>x[1]),backgroundColor:PAL[0],borderRadius:5,yAxisID:"y"},{type:"line",label:"%",data:cum,borderColor:PAL[4],pointRadius:3,yAxisID:"y1"}]},options:{scales:{x:{ticks:{color:tc},grid:{display:false}},y:{ticks:{color:tc,callback:v=>fmt(v)},grid:{color:css("--grid")}},y1:{position:"right",min:0,max:100,ticks:{color:tc,callback:v=>v+"%"},grid:{display:false}}}}})}
  if($("#hm")){const d=col(cfg.date).vals,m=col(m1).vals,mp=new Map();let mx=0;for(const i of S.idx){const v=m[i];if(isNaN(v)||isNaN(d[i]))continue;const dt=new Date(d[i]),k=dt.getUTCFullYear()+"-"+String(dt.getUTCMonth()+1).padStart(2,"0")+"|"+dt.getUTCDay();mp.set(k,(mp.get(k)||0)+v)}mp.forEach(v=>{if(v>mx)mx=v});const months=[...new Set([...mp.keys()].map(k=>k.split("|")[0]))].sort().slice(-24),dn=AR()?["أحد","اثنين","ثلاثاء","أربعاء","خميس","جمعة","سبت"]:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
-  $("#hm").innerHTML=`<table class="heat"><tr><th></th>${dn.map(x=>`<th>${x}</th>`).join("")}</tr>${months.map(mo=>`<tr><th>${mo}</th>${dn.map((_,w)=>{const v=mp.get(mo+"|"+w)||0,a=mx?Math.max(0,v/mx):0;return`<td style="background:rgba(45,212,191,${(a*.85).toFixed(2)})" title="${fmtF(v)}">${v?fmt(v):""}</td>`}).join("")}</tr>`).join("")}</table>`}}
+  $("#hm").innerHTML=`<table class="heat"><tr><th></th>${dn.map(x=>`<th>${x}</th>`).join("")}</tr>${months.map(mo=>`<tr><th>${mo}</th>${dn.map((_,w)=>{const v=mp.get(mo+"|"+w)||0,a=mx?Math.max(0,v/mx):0;return`<td style="background:rgba(18,166,127,${(a*.85).toFixed(2)})" title="${fmtF(v)}">${v?fmt(v):""}</td>`}).join("")}</tr>`).join("")}</table>`}}
 /* pivot */
 function vPivot(){const cats=S.cols.filter(c=>c.type==="cat"||c.type==="text").filter(c=>new Set(c.vals.slice(0,3000)).size<=200),nums=byType("num");if(!cats.length){msg(t("nonum"));return}
  const p=cfg.pv||(cfg.pv={r:cats[0].name,c:cats[1]?cats[1].name:"",m:cfg.m1||(nums[0]?nums[0].name:""),f:nums.length?"sum":"count"});
@@ -555,7 +555,7 @@ function vPivot(){const cats=S.cols.filter(c=>c.type==="cat"||c.type==="text").f
  const rows=[...rk].sort(),cs=cc?[...ck].sort():[""];let mxv=0;const mat=rows.map(r=>cs.map(c=>{const v=val(cells.get(r+"\u0001"+c));if(v!=null&&Math.abs(v)>mxv)mxv=Math.abs(v);return v}));
  const totals=sel=>{let s=0,n=0,c=0,mn=Infinity,mx=-Infinity;cells.forEach((q,k)=>{if(sel(k)){s+=q.s;n+=q.n;c+=q.c;mn=Math.min(mn,q.mn);mx=Math.max(mx,q.mx)}});return f==="count"?c:f==="avg"?(n?s/n:0):f==="min"?(isFinite(mn)?mn:0):f==="max"?(isFinite(mx)?mx:0):s};
  let h=`<table class="heat"><tr><th>${esc(p.r)}</th>${cs.map(c=>`<th>${esc(c||t("total"))}</th>`).join("")}${cc?`<th>${t("total")}</th>`:""}</tr>`;
- rows.forEach((r,i)=>{h+=`<tr><th>${esc(r)}</th>${mat[i].map(v=>`<td class="n" style="background:rgba(76,154,255,${v!=null&&mxv?(Math.abs(v)/mxv*.6).toFixed(2):0})">${v==null?"":fmt(v)}</td>`).join("")}${cc?`<td class="n"><b>${fmt(totals(k=>k.startsWith(r+"\u0001")))}</b></td>`:""}</tr>`});
+ rows.forEach((r,i)=>{h+=`<tr><th>${esc(r)}</th>${mat[i].map(v=>`<td class="n" style="background:rgba(18,166,127,${v!=null&&mxv?(Math.abs(v)/mxv*.6).toFixed(2):0})">${v==null?"":fmt(v)}</td>`).join("")}${cc?`<td class="n"><b>${fmt(totals(k=>k.startsWith(r+"\u0001")))}</b></td>`:""}</tr>`});
  if(cc)h+=`<tr><th>${t("total")}</th>${cs.map(c=>`<td class="n"><b>${fmt(totals(k=>k.endsWith("\u0001"+c)))}</b></td>`).join("")}<td class="n"><b>${fmt(totals(()=>true))}</b></td></tr>`;
  $("#pvt").innerHTML=h+"</table>";
  $("#pvCsv").onclick=()=>{const lines=[[p.r,...cs.map(c=>c||t("total"))].map(x=>JSON.stringify(x)).join(",")];rows.forEach((r,i)=>lines.push([JSON.stringify(r),...mat[i].map(v=>v==null?"":v)].join(",")));dl(new Blob(["\ufeff"+lines.join("\n")],{type:"text/csv"}),"pivot.csv")}}
