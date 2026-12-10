@@ -230,7 +230,7 @@ nav.tabs button.on{
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* ---- KPI ---- */
-.kpis{gap:14px;margin-bottom:16px}
+.kpis{gap:14px;margin-bottom:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
 .kpi{padding:16px 16px 22px;overflow:hidden}
 .kpi .l{font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.2px}
 .kpi .v{font-size:31px;font-weight:800;letter-spacing:-1px;line-height:1.15;margin:6px 0 4px;font-variant-numeric:tabular-nums}
@@ -517,7 +517,7 @@ function countUp(el,to,final){if(!el||typeof to!=="number"||!isFinite(to))return
 function kpis(){const m1=cfg.m1,m2=cfg.m2,g=granOf(),box=$("#kpis");if(!box)return;const list=[[t("records"),S.idx.length,S.idx.length.toLocaleString(),null,null]];
  for(const m of[m1,m2].filter(Boolean)){const st=stats(col(m).vals,S.idx);if(!st)continue;let d=null,sp=null;if(cfg.date){const s=series(m,"sum",g);sp=s.map(x=>x[1]);if(s.length>=2){const a=s[s.length-1][1],b=s[s.length-2][1];d=b?(a-b)/Math.abs(b)*100:null}}
   list.push([t("total")+" "+m,st.s,fmt(st.s),d,sp]);list.push([t("avg")+" "+m,st.mean,fmt(st.mean),null,null]);if(m===m1)list.push([t("median")+" "+m,st.med,fmt(st.med),null,null])}
- const L=list.slice(0,8);box.innerHTML=L.map((k,i)=>`<div class="card kpi"><div class="l">${esc(k[0])}</div><div class="v">${k[2]}</div><div class="d ${k[3]>0?"up":"dn"}">${k[3]==null?"&nbsp;":(k[3]>0?"▲ ":"▼ ")+Math.abs(k[3]).toFixed(1)+"%"}</div>${k[4]&&k[4].length>1?`<canvas id="sp${i}"></canvas>`:""}</div>`).join("");
+ const L=list.slice(0,8);box.innerHTML=L.map((k,i)=>`<div class="card kpi"><div class="l">${esc(k[0])}</div><div class="v">${k[2]}</div>${k[3]==null?"":`<div class="d ${k[3]>0?"up":"dn"}">${k[3]>0?"▲ ":"▼ "}${Math.abs(k[3]).toFixed(1)}%</div>`}${k[4]&&k[4].length>1?`<canvas id="sp${i}"></canvas>`:""}</div>`).join("");
  L.forEach((k,i)=>{if(k[4]&&k[4].length>1){charts["sp"+i]=new Chart($("#sp"+i),{type:"line",data:{labels:k[4].map((_,j)=>j),datasets:[{data:k[4],borderColor:PAL[i%PAL.length],borderWidth:2,pointRadius:0,fill:true,backgroundColor:PAL[i%PAL.length]+"22",tension:.35}]},options:{responsive:true,maintainAspectRatio:false,animation:false,events:[],plugins:{legend:{display:false},tooltip:{enabled:false}},scales:{x:{display:false},y:{display:false}}}})}const el=box.children[i]&&box.children[i].querySelector(".v");if(el)countUp(el,k[1],k[2])})}
 function insights(ser,g){const box=$("#ins");if(!box)return;const out=[],m1=cfg.m1,c1=cfg.c1,ar=AR();
  if(ser.length>=3&&m1){const a=ser[ser.length-1][1],b=ser[ser.length-2][1];if(b){const p=(a-b)/Math.abs(b)*100;out.push([p>=0?"":"w",`${p>=0?"📈":"📉"} ${esc(m1)}: ${p>=0?(ar?"نمو":"growth"):(ar?"تراجع":"decline")} ${Math.abs(p).toFixed(1)}% ${ar?"في آخر فترة مقارنة بالتي قبلها":"in the latest period vs the previous"} (${lbl(ser[ser.length-1][0],g)})`])}
